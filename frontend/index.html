@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataSip 2.0 - AI Learning Platform</title>
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Mermaid.js for diagrams -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-main-row">
+        <div class="brand">
+          <div class="brand-main">
+                <div class="brand-logo">
+                    <img src=".\datasip-logo1.png" alt="DataSip logo" class="brand-logo-img" />
+                </div>
+                <div>
+                    <div class="brand-text-title">DataSip</div>
+                    <div class="brand-text-sub">AI learning studio</div>
+                </div>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle modes">
+          <span></span>
+        </button>
+      </div>
+
+      <div class="sidebar-collapsible" id="sidebarCollapsible">
+        <div class="sidebar-section-label">System</div>
+        <div class="status-pill" id="statusPill">
+          <div class="status-left">
+            <div class="status-dot"></div>
+            <div>
+              <div class="status-text-small">Backend</div>
+              <div class="status-text-state" id="statusText">Checking...</div>
+            </div>
+          </div>
+          <div class="status-ping" id="latencyText">- ms</div>
+        </div>
+
+        <div class="sidebar-section-label">Study modes</div>
+        <div class="mode-buttons" id="modeButtons">
+          <button
+            class="mode-btn active"
+            data-mode="chat"
+            type="button"
+          >
+            <div class="mode-btn-main">
+              <div class="mode-icon">💬</div>
+              <div class="mode-label-stack">
+                <div class="mode-title">Core Chat</div>
+                <div class="mode-sub">Ask anything, sip data slowly</div>
+              </div>
+            </div>
+            <div class="mode-kbd">Enter</div>
+          </button>
+
+          <button
+            class="mode-btn"
+            id="assessmentBtn"
+            data-mode="assessment"
+            type="button"
+          >
+            <div class="mode-btn-main">
+              <div class="mode-icon">🧠</div>
+              <div class="mode-label-stack">
+                <div class="mode-title">Adaptive Assessment</div>
+                <div class="mode-sub">Quick checks and quizzes</div>
+              </div>
+            </div>
+            <div class="mode-kbd">A</div>
+          </button>
+
+          <button
+            class="mode-btn"
+            id="flashcardBtn"
+            data-mode="flashcards"
+            type="button"
+          >
+            <div class="mode-btn-main">
+              <div class="mode-icon">🃏</div>
+              <div class="mode-label-stack">
+                <div class="mode-title">Flashcards</div>
+                <div class="mode-sub">Spaced repetition for DS</div>
+              </div>
+            </div>
+            <div class="mode-kbd">F</div>
+          </button>
+
+          <button
+            class="mode-btn"
+            id="conceptBtn"
+            data-mode="conceptMap"
+            type="button"
+          >
+            <div class="mode-btn-main">
+              <div class="mode-icon">🕸️</div>
+              <div class="mode-label-stack">
+                <div class="mode-title">Concept Map</div>
+                <div class="mode-sub">See how topics connect</div>
+              </div>
+            </div>
+            <div class="mode-kbd">C</div>
+          </button>
+
+          <button
+            class="mode-btn"
+            id="pathBtn"
+            data-mode="learningPath"
+            type="button"
+          >
+            <div class="mode-btn-main">
+              <div class="mode-icon">🛣️</div>
+              <div class="mode-label-stack">
+                <div class="mode-title">Learning Path</div>
+                <div class="mode-sub">From basics to deployment</div>
+              </div>
+            </div>
+            <div class="mode-kbd">L</div>
+          </button>
+
+          <button
+            class="mode-btn"
+            id="explorerBtn"
+            data-mode="topicExplorer"
+            type="button"
+          >
+            <div class="mode-btn-main">
+              <div class="mode-icon">🔍</div>
+              <div class="mode-label-stack">
+                <div class="mode-title">Topic Explorer</div>
+                <div class="mode-sub">Browse AI and DS areas</div>
+              </div>
+            </div>
+            <div class="mode-kbd">T</div>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <span class="pill-outline">Local dev</span>
+          <div>Connected to <strong>localhost:8000</strong> API v2</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="main-header">
+        <div class="main-header-left">
+          <div class="main-title">
+            Study with your AI instructor
+            <span class="chip" id="activeModeChip">Mode: Core chat</span>
+          </div>
+          <div class="main-subtitle">
+            Ask concepts, debug code, or explore learning paths. DataSip 2.0 keeps your context and stays grounded.
+          </div>
+
+          <!-- Learning tracks -->
+          <div class="track-row">
+            <button class="track-btn active" data-track="python">Python fundamentals</button>
+            <button class="track-btn" data-track="ml">Machine learning</button>
+            <button class="track-btn" data-track="dl">Deep learning</button>
+            <button class="track-btn" data-track="llms">LLMs & RAG</button>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="badge-pill">v2 sandbox</span>
+          <span class="dot-divider"></span>
+          <span id="sessionHint">New session</span>
+          <button id="voiceBtn" class="circle-icon-btn" title="Voice input">
+            🎤
+          </button>
+          <button id="clearBtn" class="circle-icon-btn" title="Clear chat">
+            🧹
+          </button>
+        </div>
+      </header>
+
+      <section class="chat-shell">
+        <div class="chat-scroll" id="chatMessages">
+          <!-- messages injected here -->
+        </div>
+
+        <div class="chat-input-shell">
+          <textarea
+            id="messageInput"
+            class="chat-textarea"
+            placeholder="Ask a question, paste code, or say what you want to learn..."
+          ></textarea>
+          <button class="send-button" id="sendBtn" type="button">
+            <span class="icon">⏎</span>
+            <span>Send</span>
+          </button>
+        </div>
+        <div class="input-meta-row">
+          <div class="typing-indicator" id="typingIndicator">
+            <span>AI is thinking</span>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+          <div>Press <strong>Enter</strong> to send. Shift + Enter for new line.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Assessment Modal -->
+  <div class="modal-overlay" id="assessmentModal">
+    <div class="modal-shell">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div class="modal-title-stack">
+            <div class="modal-title">Adaptive Assessment</div>
+            <div class="modal-subtitle">Short diagnostic quiz for your current topic.</div>
+          </div>
+          <button class="modal-close-btn" data-modal-close type="button">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="assessmentContainer">
+            <!-- dynamic assessment content -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span>Questions are generated from your local AI backend.</span>
+          <span>Tip: let the AI build custom assessments from chat context.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flashcards Modal -->
+  <div class="modal-overlay" id="flashcardModal">
+    <div class="modal-shell">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div class="modal-title-stack">
+            <div class="modal-title">Flashcards studio</div>
+            <div class="modal-subtitle">Tap a card to flip between question and answer.</div>
+          </div>
+          <button class="modal-close-btn" data-modal-close type="button">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="flashcardContainer">
+            <!-- dynamic flashcards content -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span>Cards are rendered in pure CSS and JavaScript.</span>
+          <span>Tip: generate them from your chat transcripts.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Learning Path Modal -->
+  <div class="modal-overlay" id="pathModal">
+    <div class="modal-shell">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div class="modal-title-stack">
+            <div class="modal-title">Learning path</div>
+            <div class="modal-subtitle">A high level route for becoming productive with data and AI.</div>
+          </div>
+          <button class="modal-close-btn" data-modal-close type="button">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="pathContainer">
+            <!-- dynamic learning path -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span>Use this layout to show server driven paths or personalized journeys.</span>
+          <span>Tip: plug in real completion data for each node.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Concept Map Modal -->
+  <div class="modal-overlay" id="conceptModal">
+    <div class="modal-shell">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div class="modal-title-stack">
+            <div class="modal-title">Concept map</div>
+            <div class="modal-subtitle">Data science topics, stitched into a single mental graph.</div>
+          </div>
+          <button class="modal-close-btn" data-modal-close type="button">×</button>
+        </div>
+        <div class="modal-body concept-map-shell">
+          <div id="conceptContainer">
+            <!-- dynamic concept map -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span>Mermaid is initialized once and can render any graph your API provides.</span>
+          <span>Tip: create different maps per course or per user.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Explorer Modal -->
+  <div class="modal-overlay" id="explorerModal">
+    <div class="modal-shell">
+      <div class="modal-inner">
+        <div class="modal-header">
+          <div class="modal-title-stack">
+            <div class="modal-title">Topic explorer</div>
+            <div class="modal-subtitle">Browse clusters of concepts before you dive into chat.</div>
+          </div>
+          <button class="modal-close-btn" data-modal-close type="button">×</button>
+        </div>
+        <div class="modal-body">
+          <div id="explorerContainer">
+            <!-- dynamic topic overview -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span>Topic explorer is fully wired to your backend.</span>
+          <span>Tip: mirror this structure with server side metadata.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

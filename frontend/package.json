@@ -1,0 +1,15 @@
+{
+  "name": "datasip-website",
+  "version": "1.0.0",
+  "description": "DataSip - iOS-style microlearning chatbot website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "type": "module"
+}
